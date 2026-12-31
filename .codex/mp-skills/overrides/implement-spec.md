@@ -39,19 +39,21 @@ This is guidance, not a contract. Adapt it to the effort.
   only; when in doubt, ask.
 - **Park, don't stall.** When a ticket can't finish: revert its commits by explicit SHA (never
   `reset`), list those SHAs under its Comments, set `Status: parked`, and go on with the next
-  unblocked ticket. Resume it once the operator answers (or its blocker resolves) and no writer is
-  running: the same sub if it is still alive, otherwise a fresh one started from its Comments. A
-  dependency found mid-ticket (`Blocked by`) is handled the same way.
+  unblocked ticket. Write the operator's answer under its Comments as soon as it comes. Resume it once
+  that is there (or its blocker resolves) and no writer is running: the same sub if it is still alive,
+  otherwise a fresh one started from its Comments. Either way, tell it which SHAs were reverted and its
+  new `Start`. A dependency found mid-ticket (`Blocked by`) is handled the same way.
 - **Only this session marks a ticket `resolved`**, after checking for itself: the commit exists, the
-  acceptance criteria hold, and the tests are no worse than the baseline.
+  acceptance criteria hold, and the tests are no worse than the baseline (unless the ticket says it
+  can't be green alone).
 - **End.** Run one review of the whole branch, have a fresh sub fix the findings, then re-review until
   only judgement calls remain. Report those and the branch; the operator decides on a PR.
 
 ## Pitfalls (checked 2026-11-27)
 
-- **Baseline.** Before ticket 01, record in the effort folder the test result at the start commit. A
-  suite that is already red there would otherwise fail every ticket. If the spec doesn't name the test
-  seams, agree them with the operator then too.
+- **Baseline.** Before ticket 01, record in the effort folder the test result and `git status --porcelain`
+  at the start commit. A suite that is already red there would otherwise fail every ticket. If the spec
+  doesn't name the test seams, agree them with the operator then too and add them to the spec.
 - **Staging.** Subs stage named paths, never `git add -A`. Keep `^/.state/plans/<effort>/` out of
   ticket commits and commit tracker changes separately (where git tracks them), so reverting a ticket
   doesn't erase its notes.
@@ -60,8 +62,8 @@ This is guidance, not a contract. Adapt it to the effort.
 - **CLAUDE.md.** Check each revert's file list first. If it would rewrite a `CLAUDE.md`, stop and ask
   (ABSOLUTE HOLD).
 - **Subs can be cut off mid-run.** Have them commit after each red → green cycle. Before
-  starting the next ticket, confirm the previous writer has finished and `git status --porcelain` is
-  clean outside `.state/`.
+  starting the next ticket, confirm the previous writer has finished and `git status --porcelain`
+  shows nothing new outside `.state/`.
 - **Restart** (after `/pause`, compaction or a crash): the branch and the tickets' `Status` lines are
   the state. A `claimed` ticket with no live sub restarts fresh from its Comments.
 - **Attended only.** Start it interactively and schedule nothing.
@@ -69,6 +71,5 @@ This is guidance, not a contract. Adapt it to the effort.
 ## Considered and not adopted (2026-11-27)
 
 These were set aside as over-engineering for now: a cheap judge sub deciding what reaches
-the operator, which would also cross identity isolation until `/ask` takes a model option; per-effort
-escalation policy files; a summarizer-written index of the codebase; a fixed model-per-role table;
+the operator; per-effort escalation policy files; a summarizer-written index of the codebase; a fixed model-per-role table;
 pinning the upstream `implement-spec` hash.
