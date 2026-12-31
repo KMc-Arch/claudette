@@ -67,7 +67,7 @@ examples, never exemptions. While engaged, treat all of these as **held (must no
 - **Outward-facing sends:** publishing an Artifact or writing its DB/assets, `SendMessage` /
   `SendUserFile` / `PushNotification`, cron create/delete, MCP writes, any network POST/PUT/DELETE,
   Gmail/Calendar/Drive writes, drops into `^/~outbox/`, and `@name-pj` project-agent calls (their
-  output lands in the outbox under the Exchange Surfaces rule). Deliver results inline instead.
+  output is filed in `^/~inbox/`). Deliver results inline instead.
 - **Harness changes:** `EnterWorktree` / `ExitWorktree`, and settings or permission changes.
 - **Commands:** judge a command (Skill invocation) by the operations it performs, not by its name or
   description. A "read-only" or "safe" label, or even `writes: []`, does not exempt it: `/test-safe`

@@ -383,7 +383,7 @@ Condition: `.codex/explicit/ask/start.md` exists; its frontmatter declares `isol
 - `the explicit instruction the state-gravity rule requires` and `Write to no ` — state goes to your own root inside, nowhere outside;
 - `ABSOLUTE HOLD`, `never create a symbolic link or a` and `request can lift those holds`;
 - `-prefixed paths — they do not exist to you` — the visibility rule;
-- `Prefix your final answer`, `~outbox/<caller's inventory name>/` and `~inbox/<your project's inventory name>/` — the output prefix and the two filing places.
+- `Prefix your final answer`, `maps to the caller's` and `~inbox/<your project's inventory name>/` — the output prefix, and the target's outbox mapped to the caller's inbox.
 A missing or one-sided section silently un-governs every project agent. `[FAIL]` naming whichever element is missing.
 
 **T62** — `roots.db` schema (if present)
