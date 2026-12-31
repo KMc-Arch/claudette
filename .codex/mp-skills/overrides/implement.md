@@ -16,8 +16,8 @@ You are one ticket's sub, and you can't ask the operator anything mid-run.
 
 - **Seams.** The seams the spec agrees count as `tdd`'s "confirm them with the user." A seam the spec
   doesn't cover is a question to pass up, not one to settle yourself.
-- **Review.** `code-review`'s fixed point is your ticket's start commit, and its spec is the path in
-  your kickoff. Don't ask for either.
+- **Review.** `code-review`'s fixed point is your ticket's start commit, and its spec is your
+  ticket file. Don't ask for either.
 - **Commits.** Commit after each red → green cycle. Stage named paths only, and leave
   `^/.state/plans/` files out of your commits.
 - **Questions.** If the spec, the tickets or the recorded decisions don't answer it: commit your work,

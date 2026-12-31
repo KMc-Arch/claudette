@@ -66,7 +66,7 @@ examples, never exemptions. While engaged, treat all of these as **held (must no
 - **State & memory:** any write under `^/.state/` (backlog, memory, traces, plans, …).
 - **Outward-facing sends:** publishing an Artifact or writing its DB/assets, `SendMessage` /
   `SendUserFile` / `PushNotification`, cron create/delete, MCP writes, any network POST/PUT/DELETE,
-  Gmail/Calendar/Drive writes, drops into `^/~outbox/`, and `@name-pj` project-agent calls (their
+  Gmail/Calendar/Drive writes, drops into `^/~outbox/`, and `/ask` or `@name-pj` calls (their
   output is filed in `^/~inbox/`). Deliver results inline instead.
 - **Harness changes:** `EnterWorktree` / `ExitWorktree`, and settings or permission changes.
 - **Commands:** judge a command (Skill invocation) by the operations it performs, not by its name or
